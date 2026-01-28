@@ -1,0 +1,62 @@
+// Interface 1
+interface Payment {
+    void pay(double amount);
+}
+
+// Interface 2 (for multiple inheritance demo)
+interface Refundable {
+    void refund(double amount);
+}
+
+// UPI Payment
+class UPIPayment implements Payment, Refundable {
+
+    public void pay(double amount) {
+        if (amount <= 0) {
+            System.out.println("[ERROR] Invalid UPI payment amount!");
+            return;
+        }
+        System.out.println("[LOG] Processing UPI Payment of ₹" + amount);
+        System.out.println("[SUCCESS] UPI Payment Completed");
+    }
+
+    public void refund(double amount) {
+        System.out.println("[LOG] Refunding ₹" + amount + " via UPI");
+    }
+}
+
+// Credit Card Payment
+class CreditCardPayment implements Payment {
+
+    public void pay(double amount) {
+        if (amount <= 0) {
+            System.out.println("[ERROR] Invalid Credit Card payment amount!");
+            return;
+        }
+        System.out.println("[LOG] Charging Credit Card ₹" + amount);
+        System.out.println("[SUCCESS] Credit Card Payment Completed");
+    }
+}
+
+// Net Banking Payment
+class NetBankingPayment implements Payment {
+
+    public void pay(double amount) {
+        if (amount <= 0) {
+            System.out.println("[ERROR] Invalid NetBanking payment amount!");
+            return;
+        }
+        System.out.println("[LOG] Processing NetBanking ₹" + amount);
+        System.out.println("[SUCCESS] NetBanking Payment Completed");
+    }
+}
+
+// Abstraction + Loose Coupling
+class PaymentProcessor {
+
+    private Payment paymentMode;
+
+    // Dynamic switching
+    public void setPaymentMode(Payment paymentMode) {
+        this.paymentMode = paymentMode;
+        System.out.println("[INFO] Payment mode switched");
